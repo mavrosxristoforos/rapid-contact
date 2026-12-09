@@ -32,7 +32,7 @@ $document->addScriptDeclaration('
     if (document.getElementById(form_id+"_hasCaptcha")) {
       if ((typeof grecaptcha !== "undefined") && (document.querySelectorAll(".g-recaptcha").length == 1)) { // We only know how to deal with Google ReCaptcha, and only one of it in JS
         if (grecaptcha.getResponse().length == 0) {
-          alert("'.$params->get('please_complete_captcha_text', 'Please complete the Captcha').'");
+          alert('.json_encode((string) $params->get('please_complete_captcha_text', 'Please complete the Captcha'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE).');
           result = false;
         }
       }
