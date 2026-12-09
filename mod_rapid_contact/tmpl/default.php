@@ -28,7 +28,7 @@ if ($params->get('addcss', '') != '') {
 }
 $document->addScriptDeclaration('
   function rp_checkCaptcha(form_id) {
-    result = true;
+    var result = true;
     if (document.getElementById(form_id+"_hasCaptcha")) {
       if ((typeof grecaptcha !== "undefined") && (document.querySelectorAll(".g-recaptcha").length == 1)) { // We only know how to deal with Google ReCaptcha, and only one of it in JS
         if (grecaptcha.getResponse().length == 0) {
